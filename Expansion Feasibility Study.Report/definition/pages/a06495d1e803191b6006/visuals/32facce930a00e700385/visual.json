@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "32facce930a00e700385",
+  "position": {
+    "x": 266.46840148698885,
+    "y": 247.43494423791822,
+    "z": 3000,
+    "height": 109.44237918215615,
+    "width": 297.39776951672866,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "population_by_district_cartago"
+                    }
+                  },
+                  "Property": "Highest Population District"
+                }
+              },
+              "queryRef": "population_by_district_cartago.Highest Population District",
+              "nativeQueryRef": "Highest Population District"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "population_by_district_cartago"
+                  }
+                },
+                "Property": "Highest Population District"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

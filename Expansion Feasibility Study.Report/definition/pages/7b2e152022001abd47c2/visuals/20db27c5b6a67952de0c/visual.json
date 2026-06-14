@@ -1,0 +1,212 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "20db27c5b6a67952de0c",
+  "position": {
+    "x": 9.5167286245353164,
+    "y": 438.95910780669146,
+    "z": 6000,
+    "height": 280.74349442379184,
+    "width": 705.42750929368037,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "population_by_district_cartago"
+                    }
+                  },
+                  "Property": "Canton"
+                }
+              },
+              "queryRef": "population_by_district_cartago.Canton",
+              "nativeQueryRef": "Canton"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "population_by_district_cartago"
+                    }
+                  },
+                  "Property": "District"
+                }
+              },
+              "queryRef": "population_by_district_cartago.District",
+              "nativeQueryRef": "District"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "population_by_district_cartago"
+                    }
+                  },
+                  "Property": "District Population "
+                }
+              },
+              "queryRef": "population_by_district_cartago.District Population ",
+              "nativeQueryRef": "Population ",
+              "displayName": "Population "
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "population_by_district_cartago"
+                    }
+                  },
+                  "Property": "Stores by District"
+                }
+              },
+              "queryRef": "population_by_district_cartago.Stores by District",
+              "nativeQueryRef": "Stores by District"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "population_by_district_cartago"
+                    }
+                  },
+                  "Property": "Population per Store"
+                }
+              },
+              "queryRef": "population_by_district_cartago.Population per Store",
+              "nativeQueryRef": "Population per Store"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "population_by_district_cartago"
+                    }
+                  },
+                  "Property": "Opportunity Score"
+                }
+              },
+              "queryRef": "population_by_district_cartago.Opportunity Score",
+              "nativeQueryRef": "Opportunity Score"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "population_by_district_cartago"
+                  }
+                },
+                "Property": "Opportunity Score"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "118.32714304290343D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "population_by_district_cartago.Stores by District"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "151.11894343011807D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "population_by_district_cartago.Opportunity Score"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "135.56877441200785D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "population_by_district_cartago.Population per Store"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Expansion Opportunity Ranking'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "daa5b81eb934c3395b10",
+  "position": {
+    "x": 481.78438661710038,
+    "y": 0,
+    "z": 4000,
+    "height": 137.9925650557621,
+    "width": 233.15985130111525,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cartago_stores"
+                    }
+                  },
+                  "Property": "Walmart Brand Stores"
+                }
+              },
+              "queryRef": "Cartago_stores.Walmart Stores",
+              "nativeQueryRef": "Walmart Brand Stores"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Cartago_stores"
+                  }
+                },
+                "Property": "Walmart Brand Stores"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

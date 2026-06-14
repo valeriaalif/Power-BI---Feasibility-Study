@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "c663c3b643509807ca31",
+  "position": {
+    "x": 714.94423791821566,
+    "y": 0,
+    "z": 7000,
+    "height": 137.9925650557621,
+    "width": 296.20817843866172,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "population_by_district_cartago"
+                    }
+                  },
+                  "Property": "Best Expansion Location"
+                }
+              },
+              "queryRef": "population_by_district_cartago.Best Expansion Location",
+              "nativeQueryRef": "Best Expansion Location"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

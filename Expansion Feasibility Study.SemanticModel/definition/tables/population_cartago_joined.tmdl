@@ -1,0 +1,72 @@
+table population_cartago_joined
+	lineageTag: ecc513a7-3087-47d2-84e4-f19f0905295e
+
+	column Longitude
+		dataType: double
+		lineageTag: 2a2d1877-3921-4bfc-9650-f27ff7f4c2f8
+		summarizeBy: sum
+		sourceColumn: Longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Latitude
+		dataType: double
+		lineageTag: f0a26fb1-11e0-4342-a11c-5f7d23e994ff
+		summarizeBy: sum
+		sourceColumn: Latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Population
+		dataType: double
+		lineageTag: 3db95a5c-38e6-479f-8d7a-68452746512a
+		summarizeBy: sum
+		sourceColumn: Population
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Province
+		dataType: string
+		lineageTag: b5ad78bd-ecba-47d5-b2bb-42a8c70573d8
+		summarizeBy: none
+		sourceColumn: Province
+
+		annotation SummarizationSetBy = Automatic
+
+	column Canton
+		dataType: string
+		lineageTag: 4b3023d4-f65a-44b1-81ce-d1277376d7f8
+		summarizeBy: none
+		sourceColumn: Canton
+
+		annotation SummarizationSetBy = Automatic
+
+	column District
+		dataType: string
+		lineageTag: 9bc591fb-8431-48e9-ad14-764700ff33ea
+		summarizeBy: none
+		sourceColumn: District
+
+		annotation SummarizationSetBy = Automatic
+
+	partition population_cartago_joined = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\valer\Documents\population_cartago_joined.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"X", type number}, {"Y", type number}, {"VALUE", type number}, {"NAME_1", type text}, {"NAME_2", type text}, {"NAME_3", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed column type",{{"X", "Longitude"}, {"Y", "Latitude"}, {"VALUE", "Population"}, {"NAME_1", "Province"}, {"NAME_2", "Canton"}, {"NAME_3", "District"}})
+				in
+				  #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

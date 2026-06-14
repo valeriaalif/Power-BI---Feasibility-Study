@@ -1,0 +1,48 @@
+table population_zones
+	lineageTag: 604432b9-c8c7-45e4-8551-82442d9f1b37
+
+	column Lat_Rounded
+		dataType: string
+		lineageTag: 20d970fe-5bb2-43e1-9880-779ae8cbc23c
+		summarizeBy: none
+		sourceColumn: Lat_Rounded
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lon_Rounded
+		dataType: string
+		lineageTag: 1301400b-42b5-48c2-91e9-aff837cb06ca
+		summarizeBy: none
+		sourceColumn: Lon_Rounded
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Zone Population'
+		dataType: double
+		lineageTag: f35a3f4a-f9bb-43cc-83a8-c310776692c7
+		summarizeBy: sum
+		sourceColumn: Zone Population
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition population_zones = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\valer\Documents\population_points.csv"), [Delimiter = ",", Columns = 3, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"X", type number}, {"Y", type number}, {"VALUE", type number}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed column type",{{"VALUE", "Population"}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Renamed Columns", each [Population] > 0),
+				    #"Added Custom" = Table.AddColumn(#"Filtered Rows", "Lat_Rounded", each Number.Round([Y],2)),
+				    #"Added Custom1" = Table.AddColumn(#"Added Custom", "Lon_Rounded", each Number.Round([X],2)),
+				    #"Grouped Rows" = Table.Group(#"Added Custom1", {"Lat_Rounded", "Lon_Rounded"}, {{"Zone Population", each List.Sum([Population]), type nullable number}})
+				in
+				    #"Grouped Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

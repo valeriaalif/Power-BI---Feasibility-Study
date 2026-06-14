@@ -1,0 +1,98 @@
+table supermarkets_by_district
+	lineageTag: 4ccf9635-e69b-4fb1-ab2b-c57c65c7fefc
+
+	column 'Store Name'
+		dataType: string
+		lineageTag: 585f1ddc-4405-4c21-86a6-929855988132
+		summarizeBy: none
+		sourceColumn: Store Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Competitor Group'
+		dataType: string
+		lineageTag: cc8ae388-f85b-43ff-a8c3-1ec43333786d
+		summarizeBy: none
+		sourceColumn: Competitor Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Store Type'
+		dataType: string
+		lineageTag: 2d295d4b-40c8-428b-9aab-902dbb7bcfa8
+		summarizeBy: none
+		sourceColumn: Store Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Province
+		dataType: string
+		lineageTag: 65620487-4e0c-4cce-a65e-f5164aaa9b5c
+		summarizeBy: none
+		sourceColumn: Province
+
+		annotation SummarizationSetBy = Automatic
+
+	column Canton
+		dataType: string
+		lineageTag: 25da1684-2fdc-465c-9d1e-680b3ada5528
+		summarizeBy: none
+		sourceColumn: Canton
+
+		annotation SummarizationSetBy = Automatic
+
+	column District
+		dataType: string
+		lineageTag: 7a4c8956-f28d-471d-b3f2-88c7f88cbd35
+		summarizeBy: none
+		sourceColumn: District
+
+		annotation SummarizationSetBy = Automatic
+
+	column Longitude
+		dataType: double
+		lineageTag: 0ef5645a-b606-4255-b347-9bba611bd729
+		summarizeBy: sum
+		sourceColumn: Longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Latitude
+		dataType: double
+		lineageTag: 618e399d-7d11-4d6d-b468-ac3cce6f7d8c
+		summarizeBy: sum
+		sourceColumn: Latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Location Key' =
+			
+			supermarkets_by_district[Canton]
+			& " | " &
+			supermarkets_by_district[District]
+		lineageTag: 56a23ccb-450f-49c2-a49d-9653e1da32a6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition supermarkets_by_district = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\valer\Documents\supermarkets_by_district.csv"), [Delimiter = ",", Columns = 10, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"X", type number}, {"Y", type number}, {"Store Name", type text}, {"Longitude", type number}, {"Latitude", type number}, {"Competitor Group", type text}, {"Store Type", type text}, {"NAME_1", type text}, {"NAME_2", type text}, {"NAME_3", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed column type",{"X", "Y"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"NAME_1", "Province"}, {"NAME_2", "Canton"}, {"NAME_3", "District"}}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Renamed Columns",{"Store Name", "Competitor Group", "Store Type", "Province", "Canton", "District", "Longitude", "Latitude"})
+				in
+				  #"Reordered Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

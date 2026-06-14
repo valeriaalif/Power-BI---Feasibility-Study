@@ -1,0 +1,161 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "062f8e93426041d1545c",
+  "position": {
+    "x": 657.8438661710037,
+    "y": 412.78810408921936,
+    "z": 3000,
+    "height": 287.88104089219331,
+    "width": 604.31226765799261,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "population_by_district_cartago"
+                    }
+                  },
+                  "Property": "Canton"
+                }
+              },
+              "queryRef": "population_by_district_cartago.Canton",
+              "nativeQueryRef": "Canton"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "population_by_district_cartago"
+                    }
+                  },
+                  "Property": "District"
+                }
+              },
+              "queryRef": "population_by_district_cartago.District",
+              "nativeQueryRef": "District"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "population_by_district_cartago"
+                    }
+                  },
+                  "Property": "Stores by District"
+                }
+              },
+              "queryRef": "population_by_district_cartago.Stores by District",
+              "nativeQueryRef": "Stores by District"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "population_by_district_cartago"
+                    }
+                  },
+                  "Property": "Competitor Density"
+                }
+              },
+              "queryRef": "population_by_district_cartago.Competitor Density",
+              "nativeQueryRef": "Competitor Density"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "population_by_district_cartago"
+                  }
+                },
+                "Property": "Competitor Density"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "230.8736059479554D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "population_by_district_cartago.Competitor Density"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "134.98141263940522D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "population_by_district_cartago.Stores by District"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "156.03345321415208D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "population_by_district_cartago.District"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 153.01204819277109,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 12
+          },
+          "nodeIndex": "population_points",
+          "nodeLineageTag": "11e9880d-9bb4-4128-bdcf-8ef98afb44b9",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 284,
+            "y": 60
+          },
+          "nodeIndex": "population_zones",
+          "nodeLineageTag": "604432b9-c8c7-45e4-8551-82442d9f1b37",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 568,
+            "y": 24
+          },
+          "nodeIndex": "population_cartago_joined",
+          "nodeLineageTag": "ecc513a7-3087-47d2-84e4-f19f0905295e",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852,
+            "y": 48
+          },
+          "nodeIndex": "population_by_district_cartago",
+          "nodeLineageTag": "a1c58260-f4bb-4de8-b41d-7026602808b8",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 851.6626506024096,
+            "y": 348.04819277108436
+          },
+          "nodeIndex": "Cartago_stores",
+          "nodeLineageTag": "3b6011e9-58f4-4a1e-b4fc-f56708cbf786",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1128.433734939759,
+            "y": 0
+          },
+          "nodeIndex": "supermarkets_by_district",
+          "nodeLineageTag": "4ccf9635-e69b-4fb1-ab2b-c57c65c7fefc",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 83,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

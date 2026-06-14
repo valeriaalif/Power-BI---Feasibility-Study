@@ -1,0 +1,177 @@
+table Cartago_stores
+	lineageTag: 3b6011e9-58f4-4a1e-b4fc-f56708cbf786
+
+	measure 'Total Stores Cartago' =
+			
+			COUNTROWS(Cartago_stores)
+		formatString: 0
+		lineageTag: 21c0876c-f372-4aae-b24f-6f36e7734cc1
+
+	measure 'Major Competitor Stores' =
+			
+			CALCULATE(
+			    COUNTROWS(Cartago_stores),
+			    Cartago_stores[Competitor Group] <> "Other"
+			)
+		formatString: 0
+		lineageTag: 50126e27-d807-4ee3-a759-411bfcbbffd3
+
+	measure 'Walmart Brand Stores' =
+			
+			CALCULATE(
+			    COUNTROWS(Cartago_stores),
+			    Cartago_stores[Competitor Group] IN {
+			        "Walmart",
+			        "Más x Menos"
+			    }
+			)
+		formatString: 0
+		lineageTag: 331c7e43-5ba9-4412-a2f0-5dc4a1acb1c6
+
+	measure 'Store Count' =
+			
+			COUNTROWS(Cartago_stores)
+		formatString: 0
+		lineageTag: 47ad14ee-906f-4247-b474-e27c70150a64
+
+	column 'Store Name'
+		dataType: string
+		lineageTag: a95e552a-6fe2-4dc2-af72-a4adcd250d6f
+		summarizeBy: none
+		sourceColumn: Store Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Longitude
+		dataType: double
+		lineageTag: daa7d281-d908-4bc0-820b-828f5954220e
+		summarizeBy: sum
+		sourceColumn: Longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Latitude
+		dataType: double
+		lineageTag: 5bf82262-4c80-4be3-80e4-cbb55716030a
+		summarizeBy: sum
+		sourceColumn: Latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Competitor Group'
+		dataType: string
+		lineageTag: bb10cd0d-b625-47d2-a203-0bbb0a5b0ce2
+		summarizeBy: none
+		sourceColumn: Competitor Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Store Type'
+		dataType: string
+		lineageTag: b34bb5e1-d3c3-418e-a4ea-caedcf017516
+		summarizeBy: none
+		sourceColumn: Store Type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Cartago_stores = m
+		mode: import
+		source =
+				let
+				  Source = Json.Document(File.Contents("C:\Users\valer\Downloads\supermarketsCartago.geojson")),
+				  #"Converted to table" = Table.FromRecords({Source}),
+				  #"Expanded features" = Table.ExpandListColumn(#"Converted to table", "features"),
+				  #"Expanded features1" = Table.ExpandRecordColumn(#"Expanded features", "features", {"type", "properties", "geometry", "id"}, {"features.type", "features.properties", "features.geometry", "features.id"}),
+				  #"Expanded features.properties" = Table.ExpandRecordColumn(#"Expanded features1", "features.properties", {"@id", "access", "amenity", "fee", "addr:city", "addr:postcode", "addr:housenumber", "addr:street", "building:levels", "landuse", "leisure", "addr:housename", "branch", "brand", "brand:wikidata", "area", "brand:wikipedia", "building", "highway", "layer", "level", "email", "currency:CRC", "currency:USD", "loc_name", "healthcare", "description", "contact:facebook", "contact:instagram", "name", "max_age", "min_age", "operator", "operator:type", "parking", "noname", "surface", "type", "not:brand:wikidata", "opening_hours", "payment:app", "payment:american_express", "payment:cards", "payment:apple_pay", "payment:cash", "payment:coins", "payment:contactless", "payment:credit_cards", "payment:debit_cards", "payment:mastercard", "payment:visa", "phone", "roof:levels", "organic", "payment:sinpe_movil", "fixme", "ref", "name:it", "shop", "source", "website", "toilets", "wheelchair", "townhall:type", "operator:wikidata", "wholesale", "@geometry", "name:es", "start_date"}, {"features.properties.@id", "features.properties.access", "features.properties.amenity", "features.properties.fee", "features.properties.addr:city", "features.properties.addr:postcode", "features.properties.addr:housenumber", "features.properties.addr:street", "features.properties.building:levels", "features.properties.landuse", "features.properties.leisure", "features.properties.addr:housename", "features.properties.branch", "features.properties.brand", "features.properties.brand:wikidata", "features.properties.area", "features.properties.brand:wikipedia", "features.properties.building", "features.properties.highway", "features.properties.layer", "features.properties.level", "features.properties.email", "features.properties.currency:CRC", "features.properties.currency:USD", "features.properties.loc_name", "features.properties.healthcare", "features.properties.description", "features.properties.contact:facebook", "features.properties.contact:instagram", "features.properties.name", "features.properties.max_age", "features.properties.min_age", "features.properties.operator", "features.properties.operator:type", "features.properties.parking", "features.properties.noname", "features.properties.surface", "features.properties.type", "features.properties.not:brand:wikidata", "features.properties.opening_hours", "features.properties.payment:app", "features.properties.payment:american_express", "features.properties.payment:cards", "features.properties.payment:apple_pay", "features.properties.payment:cash", "features.properties.payment:coins", "features.properties.payment:contactless", "features.properties.payment:credit_cards", "features.properties.payment:debit_cards", "features.properties.payment:mastercard", "features.properties.payment:visa", "features.properties.phone", "features.properties.roof:levels", "features.properties.organic", "features.properties.payment:sinpe_movil", "features.properties.fixme", "features.properties.ref", "features.properties.name:it", "features.properties.shop", "features.properties.source", "features.properties.website", "features.properties.toilets", "features.properties.wheelchair", "features.properties.townhall:type", "features.properties.operator:wikidata", "features.properties.wholesale", "features.properties.@geometry", "features.properties.name:es", "features.properties.start_date"}),
+				  #"Expanded features.geometry" = Table.ExpandRecordColumn(#"Expanded features.properties", "features.geometry", {"type", "coordinates"}, {"features.geometry.type", "features.geometry.coordinates"}),
+				  #"Split column" = Table.SplitColumn(#"Expanded features.geometry", "features.geometry.coordinates", each _, {"features.geometry.coordinates.0", "features.geometry.coordinates.1"}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Split column", {{"type", type text}, {"generator", type text}, {"copyright", type text}, {"timestamp", type datetime}, {"features.type", type text}, {"features.properties.@id", type text}, {"features.properties.access", type text}, {"features.properties.amenity", type text}, {"features.properties.fee", type text}, {"features.properties.addr:city", type text}, {"features.properties.addr:postcode", Int64.Type}, {"features.properties.addr:street", type text}, {"features.properties.building:levels", Int64.Type}, {"features.properties.landuse", type text}, {"features.properties.leisure", type text}, {"features.properties.branch", type text}, {"features.properties.brand", type text}, {"features.properties.brand:wikidata", type text}, {"features.properties.area", type text}, {"features.properties.brand:wikipedia", type text}, {"features.properties.building", type text}, {"features.properties.highway", type text}, {"features.properties.layer", Int64.Type}, {"features.properties.level", Int64.Type}, {"features.properties.email", type text}, {"features.properties.name", type text}, {"features.properties.operator", type text}, {"features.properties.operator:type", type text}, {"features.properties.parking", type text}, {"features.properties.noname", type text}, {"features.properties.surface", type text}, {"features.properties.type", type text}, {"features.properties.not:brand:wikidata", type text}, {"features.properties.opening_hours", type text}, {"features.properties.payment:cash", type text}, {"features.properties.payment:coins", type text}, {"features.properties.payment:contactless", type text}, {"features.properties.payment:credit_cards", type text}, {"features.properties.payment:debit_cards", type text}, {"features.properties.payment:mastercard", type text}, {"features.properties.payment:visa", type text}, {"features.properties.phone", type text}, {"features.properties.roof:levels", Int64.Type}, {"features.properties.shop", type text}, {"features.properties.source", type text}, {"features.properties.website", type text}, {"features.properties.toilets", type text}, {"features.properties.wheelchair", type text}, {"features.properties.townhall:type", type text}, {"features.properties.@geometry", type text}, {"features.geometry.type", type text}, {"features.geometry.coordinates.0", type number}, {"features.geometry.coordinates.1", type number}, {"features.id", type text}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Changed column type",{"features.properties.brand", "features.properties.name", "features.properties.operator", "features.geometry.coordinates.0", "features.geometry.coordinates.1"}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Removed Other Columns",{"features.properties.brand"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"features.properties.name", "Store Name"}, {"features.properties.operator", "Operator"}, {"features.geometry.coordinates.0", "Longitude"}, {"features.geometry.coordinates.1", "Latitude"}}),
+				    #"Added Custom" = Table.AddColumn(#"Renamed Columns", "Competitors", each let
+				    storeRaw = if [Store Name] = null then "" else Text.Upper(Text.From([Store Name])),
+				    operatorRaw = if [Operator] = null then "" else Text.Upper(Text.From([Operator])),
+				    combined = storeRaw & " " & operatorRaw,
+				
+				    txt1 = Text.Replace(combined, "Á", "A"),
+				    txt2 = Text.Replace(txt1, "É", "E"),
+				    txt3 = Text.Replace(txt2, "Í", "I"),
+				    txt4 = Text.Replace(txt3, "Ó", "O"),
+				    txt5 = Text.Replace(txt4, "Ú", "U"),
+				    txt = Text.Replace(txt5, "Ñ", "N")
+				in
+				    if Text.Contains(txt, "PRICESMART") then "PriceSmart"
+				    else if Text.Contains(txt, "WALMART") then "Walmart"
+				    else if Text.Contains(txt, "AUTOMERCADO") or Text.Contains(txt, "AUTO MERCADO") or Text.Contains(txt, "AUTO MERCADO") then "Automercado"
+				    else if Text.Contains(txt, "MAXI") and Text.Contains(txt, "PALI") then "Maxi Palí"
+				    else if Text.Contains(txt, "MASXMENOS") or Text.Contains(txt, "MAS X MENOS") or Text.Contains(txt, "MASXMENOS") or Text.Contains(txt, "MASXMENOS") then "Más x Menos"
+				    else if Text.Contains(txt, "MAXSMENOS") or Text.Contains(txt, "MAXSMENOS") then "Más x Menos"
+				    else if Text.Contains(txt, "PALÍ") or Text.Contains(txt, "PALI") then "Palí"
+				    else if Text.Contains(txt, "MEGA SUPER") or Text.Contains(txt, "MEGASUPER") or Text.Contains(txt, "MEGA SUPER") then "Mega Súper"
+				    else "Other"),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Added Custom",{"Competitors"}),
+				    #"Added Custom1" = Table.AddColumn(#"Removed Columns1", "Competitors", each let
+				    storeRaw = if [Store Name] = null then "" else Text.Upper(Text.From([Store Name])),
+				    operatorRaw = if [Operator] = null then "" else Text.Upper(Text.From([Operator])),
+				    combined = storeRaw & " " & operatorRaw,
+				
+				    txt1 = Text.Replace(combined, "Á", "A"),
+				    txt2 = Text.Replace(txt1, "É", "E"),
+				    txt3 = Text.Replace(txt2, "Í", "I"),
+				    txt4 = Text.Replace(txt3, "Ó", "O"),
+				    txt5 = Text.Replace(txt4, "Ú", "U"),
+				    txt = Text.Replace(txt5, "Ñ", "N")
+				in
+				    if Text.Contains(txt, "PRICESMART") then "PriceSmart"
+				    else if Text.Contains(txt, "WALMART") then "Walmart"
+				    else if Text.Contains(txt, "AUTOMERCADO") or Text.Contains(txt, "AUTO MERCADO") then "Automercado"
+				    else if Text.Contains(txt, "MAXI") and Text.Contains(txt, "PALI") then "Maxi Palí"
+				    else if Text.Contains(txt, "MASXMENOS") or Text.Contains(txt, "MAS X MENOS") or Text.Contains(txt, "MASX MENOS") then "Más x Menos"
+				    else if Text.Contains(txt, "PALI") then "Palí"
+				    else if Text.Contains(txt, "MEGASUPER") or Text.Contains(txt, "MEGA SUPER") then "Mega Súper"
+				    else "Other"),
+				    #"Removed Columns2" = Table.RemoveColumns(#"Added Custom1",{"Competitors", "Operator"}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Removed Columns2",null,"Generic Store",Replacer.ReplaceValue,{"Store Name"}),
+				    #"Added Custom2" = Table.AddColumn(#"Replaced Value", "Belongs to", each let
+				    raw = Text.Upper(Text.From([Store Name])),
+				    t1 = Text.Replace(raw, "Á", "A"),
+				    t2 = Text.Replace(t1, "É", "E"),
+				    t3 = Text.Replace(t2, "Í", "I"),
+				    t4 = Text.Replace(t3, "Ó", "O"),
+				    t5 = Text.Replace(t4, "Ú", "U"),
+				    txt = Text.Replace(t5, "Ñ", "N")
+				in
+				    if Text.Contains(txt, "PRICESMART") then "PriceSmart"
+				    else if Text.Contains(txt, "WALMART") then "Walmart"
+				    else if Text.Contains(txt, "AUTO MERCADO") or Text.Contains(txt, "AUTOMERCADO") then "Automercado"
+				    else if Text.Contains(txt, "MAXI") and Text.Contains(txt, "PALI") then "Maxi Palí"
+				    else if Text.Contains(txt, "MAS X MENOS") or Text.Contains(txt, "MASXMENOS") or Text.Contains(txt, "MAS X MENOS") then "Más x Menos"
+				    else if Text.Contains(txt, "PALI") then "Palí"
+				    else if Text.Contains(txt, "MEGASUPER") or Text.Contains(txt, "MEGA SUPER") then "Mega Súper"
+				    else if Text.Contains(txt, "GENERIC STORE") then "Other"
+				    else "Other"),
+				    #"Added Custom3" = Table.AddColumn(#"Added Custom2", "Store Type", each let
+				    raw = Text.Upper(Text.From([Store Name])),
+				    t1 = Text.Replace(raw, "Á", "A"),
+				    t2 = Text.Replace(t1, "É", "E"),
+				    t3 = Text.Replace(t2, "Í", "I"),
+				    t4 = Text.Replace(t3, "Ó", "O"),
+				    t5 = Text.Replace(t4, "Ú", "U"),
+				    txt = Text.Replace(t5, "Ñ", "N")
+				in
+				    if Text.Contains(txt, "WALMART") or Text.Contains(txt, "PRICESMART") or Text.Contains(txt, "AUTOMERCADO") or Text.Contains(txt, "AUTO MERCADO") or Text.Contains(txt, "MAXI") or Text.Contains(txt, "PALI") or Text.Contains(txt, "MEGA") or Text.Contains(txt, "SUPER") or Text.Contains(txt, "MAS") then "Supermarket"
+				    else if Text.Contains(txt, "MUNICIPALIDAD") or Text.Contains(txt, "MERCADO") then "Market"
+				    else "Convenience / Other"),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Added Custom3",{{"Belongs to", "Competitor Group"}})
+				in
+				    #"Renamed Columns1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,79 @@
+table population_points
+	lineageTag: 11e9880d-9bb4-4128-bdcf-8ef98afb44b9
+
+	measure 'Average Population' =
+			
+			AVERAGE(population_points[Population])
+		lineageTag: ab9e03d6-2826-4ea9-acdf-cb7887cf27d4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Max Population' =
+			
+			MAX(population_points[Population])
+		lineageTag: d9deaafe-2b0d-47dd-a46d-c1e89c670a10
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Population' =
+			
+			ROUND(SUM(population_points[Population]),0)
+		lineageTag: dd4a69a7-73b2-4eef-92e7-2e6518d2fef8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Top Zone Population' =
+			
+			MAX(population_zones[Zone Population])
+		lineageTag: b1a2c1e7-19bd-4de0-95ec-8ffbb5f02c26
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column X
+		dataType: double
+		lineageTag: c7f2e23a-e356-4439-bffd-7c58c500bceb
+		dataCategory: Longitude
+		summarizeBy: sum
+		sourceColumn: X
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Y
+		dataType: double
+		lineageTag: 90d700c8-4e14-4750-b2ea-6cb064af3889
+		dataCategory: Latitude
+		summarizeBy: sum
+		sourceColumn: Y
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Population
+		dataType: double
+		lineageTag: a50f900b-f424-40d1-8c70-7a9a48620fa7
+		summarizeBy: sum
+		sourceColumn: Population
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition population_points = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\valer\Documents\population_points.csv"), [Delimiter = ",", Columns = 3, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"X", type number}, {"Y", type number}, {"VALUE", type number}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed column type",{{"VALUE", "Population"}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Renamed Columns", each [Population] > 0)
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

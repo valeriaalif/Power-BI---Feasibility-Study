@@ -1,0 +1,195 @@
+table population_by_district_cartago
+	lineageTag: a1c58260-f4bb-4de8-b41d-7026602808b8
+
+	measure 'Cartago Total Population' =
+			
+			CALCULATE(
+			    SUM(population_by_district_cartago[District Population ]),
+			    ALL(population_by_district_cartago)
+			)
+		formatString: 0
+		lineageTag: 36c21422-0b8b-454d-8b11-adf493bdcfb7
+
+	measure 'Highest Population District' =
+			
+			CALCULATE(
+			    MAX(population_by_district_cartago[District Population ]),
+			    ALL(population_by_district_cartago)
+			)
+		lineageTag: d611e6cb-2da4-44ec-9827-54bd24df94f8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Most Populated District' =
+			
+			VAR TopDistrict =
+			    TOPN(
+			        1,
+			        ALL(population_by_district_cartago),
+			        population_by_district_cartago[District Population ],
+			        DESC
+			    )
+			RETURN
+			    MAXX(TopDistrict, population_by_district_cartago[District])
+		lineageTag: ebb062ff-7ee5-4adc-a44b-0c5d5a3e3f02
+
+	measure 'Stores by District' =
+			
+			COALESCE(
+			    COUNTROWS(supermarkets_by_district),
+			    0
+			)
+		formatString: 0
+		lineageTag: 40df4c37-e8ba-410e-98a7-4002298f7ad1
+
+	measure 'Population per Store' =
+			
+			DIVIDE(
+			    SUM(population_by_district_cartago[District Population ]),
+			    [Stores by District],
+			    0
+			)
+		lineageTag: 727ad527-7b0c-438a-9328-73741739bca0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Opportunity Score' =
+			
+			IF(
+			    [Stores by District] = 0,
+			    SUM(population_by_district_cartago[District Population ]),
+			    DIVIDE(
+			        SUM(population_by_district_cartago[District Population ]),
+			        [Stores by District]
+			    )
+			)
+		formatString: 0.00
+		lineageTag: dbcf76fe-8c1b-447d-be29-2cd1bf850cf2
+
+	measure 'Best Expansion Location' =
+			
+			VAR TopLocation =
+			    TOPN(
+			        1,
+			        ALL(population_by_district_cartago),
+			        [Opportunity Score],
+			        DESC
+			    )
+			RETURN
+			    MAXX(
+			        TopLocation,
+			        population_by_district_cartago[District]
+			    )
+		lineageTag: bab2b633-d157-4b42-81a6-cb4eb7dd4152
+
+	measure 'Highest Opportunity Score' =
+			
+			MAXX(
+			    ALL(population_by_district_cartago),
+			    [Opportunity Score]
+			)
+		lineageTag: 7a329bc1-7923-44b4-a74b-26f1f494cf35
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Market Share %' =
+			
+			DIVIDE(
+			    [Store Count],
+			    CALCULATE(
+			        [Store Count],
+			        ALL(supermarkets_by_district[Competitor Group])
+			    )
+			)
+		lineageTag: 9082c02f-3482-4a80-abdd-7781efa1595b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Competitor Density' =
+			
+			DIVIDE(
+			    [Stores by District] * 10000,
+			    SUM(population_by_district_cartago[District Population ]),
+			    0
+			)
+		formatString: 0.000
+		lineageTag: b7374a75-07da-4d50-8aee-6185e3cb6217
+
+	measure 'Walmart Presence' =
+			
+			CALCULATE(
+			    COUNTROWS(supermarkets_by_district),
+			    supermarkets_by_district[Competitor Group] = "Walmart"
+			)
+		formatString: 0
+		lineageTag: b14e3f24-a80b-48a4-81c8-4828cab4a587
+
+	measure 'Competitor Presence' =
+			
+			CALCULATE(
+			    COUNTROWS(supermarkets_by_district),
+			    supermarkets_by_district[Competitor Group] <> "Walmart"
+			)
+		formatString: 0
+		lineageTag: 1fe428a2-5c9e-4e10-aba1-509f671fa02e
+
+	column Province
+		dataType: string
+		lineageTag: 20c487fc-5dbb-4031-b1b6-d206c6fbc972
+		summarizeBy: none
+		sourceColumn: Province
+
+		annotation SummarizationSetBy = Automatic
+
+	column Canton
+		dataType: string
+		lineageTag: dcba59a4-5d6d-4d94-abe1-747e95023b30
+		summarizeBy: none
+		sourceColumn: Canton
+
+		annotation SummarizationSetBy = Automatic
+
+	column District
+		dataType: string
+		lineageTag: b50122ce-4633-4549-a066-99438e2b961f
+		summarizeBy: none
+		sourceColumn: District
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'District Population '
+		dataType: double
+		lineageTag: 20c518cc-fc2d-48be-a002-147e6a9d0bc5
+		summarizeBy: none
+		sourceColumn: "District Population "
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Location Key' =
+			
+			population_by_district_cartago[Canton]
+			& " | " &
+			population_by_district_cartago[District]
+		lineageTag: 542199eb-968c-4123-9b3b-ccbbdcd628f0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition population_by_district_cartago = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\valer\Documents\population_cartago_joined.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"X", type number}, {"Y", type number}, {"VALUE", type number}, {"NAME_1", type text}, {"NAME_2", type text}, {"NAME_3", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed column type",{{"X", "Longitude"}, {"Y", "Latitude"}, {"VALUE", "Population"}, {"NAME_1", "Province"}, {"NAME_2", "Canton"}, {"NAME_3", "District"}}),
+				    #"Grouped Rows" = Table.Group(#"Renamed Columns", {"Province", "Canton", "District"}, {{"District Population ", each List.Sum([Population]), type nullable number}})
+				in
+				    #"Grouped Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

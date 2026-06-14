@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "51549cf6566d0e9c600d",
+  "position": {
+    "x": 246.24535315985131,
+    "y": 0,
+    "z": 3000,
+    "height": 134.42379182156134,
+    "width": 251.00371747211898,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cartago_stores"
+                    }
+                  },
+                  "Property": "Major Competitor Stores"
+                }
+              },
+              "queryRef": "Cartago_stores.Major Competitor Stores",
+              "nativeQueryRef": "Major Competitor Stores"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Cartago_stores"
+                  }
+                },
+                "Property": "Major Competitor Stores"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

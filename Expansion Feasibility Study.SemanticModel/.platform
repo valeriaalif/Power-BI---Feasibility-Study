@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Expansion Feasibility Study"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "981ced03-ef2e-4324-a520-33ecb4756735"
+  }
+}

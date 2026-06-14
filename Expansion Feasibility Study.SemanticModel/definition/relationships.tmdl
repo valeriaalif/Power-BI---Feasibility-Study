@@ -1,0 +1,4 @@
+relationship f047cf4f-9896-74a7-ff57-330e6df59598
+	fromColumn: supermarkets_by_district.'Location Key'
+	toColumn: population_by_district_cartago.'Location Key'
+

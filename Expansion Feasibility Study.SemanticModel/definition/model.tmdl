@@ -1,0 +1,23 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["population_points","population_zones","population_cartago_joined","population_by_district_cartago","Cartago_stores","supermarkets_by_district"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table population_points
+ref table population_zones
+ref table population_cartago_joined
+ref table population_by_district_cartago
+ref table Cartago_stores
+ref table supermarkets_by_district
+
+ref cultureInfo en-US
+
